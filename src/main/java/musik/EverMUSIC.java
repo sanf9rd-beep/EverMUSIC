@@ -7,7 +7,6 @@ import com.sedmelluq.discord.lavaplayer.tools.FriendlyException;
 import com.sedmelluq.discord.lavaplayer.track.*;
 import com.sedmelluq.discord.lavaplayer.track.playback.AudioFrame;
 import de.maxhenkel.voicechat.api.*;
-import dev.lavalink.youtube.YoutubeAudioSourceManager;
 import com.sedmelluq.discord.lavaplayer.source.soundcloud.SoundCloudAudioSourceManager;
 import de.maxhenkel.voicechat.api.audiochannel.StaticAudioChannel;
 import de.maxhenkel.voicechat.api.events.*;
@@ -65,7 +64,6 @@ public class EverMUSIC extends JavaPlugin implements Listener, VoicechatPlugin {
 
     @Override public void onEnable() {
         manager.getConfiguration().setOutputFormat(StandardAudioDataFormats.DISCORD_PCM_S16_BE);
-        manager.registerSourceManager(new YoutubeAudioSourceManager());
         manager.registerSourceManager(SoundCloudAudioSourceManager.createDefault());
         BukkitVoicechatService service = getServer().getServicesManager().load(BukkitVoicechatService.class);
         if (service != null) service.registerPlugin(this);
@@ -213,11 +211,7 @@ public class EverMUSIC extends JavaPlugin implements Listener, VoicechatPlugin {
         String query = PlainTextComponentSerializer.plainText().serialize(e.message()).trim();
         if (query.equalsIgnoreCase("batal")) return;
         p.sendMessage("Mencari...");
-        search("ytsearch:" + query).thenCombine(search("scsearch:" + query), (yt, sc) -> {
-            List<AudioTrack> all = new ArrayList<>(yt.subList(0, Math.min(9, yt.size())));
-            all.addAll(sc.subList(0, Math.min(18 - all.size(), sc.size())));
-            return all;
-        }).thenAccept(all -> later(() -> {
+        search("scsearch:" + query).thenApply(sc -> sc.subList(0, Math.min(18, sc.size()))).thenAccept(all -> later(() -> {
             if (all.isEmpty()) p.sendMessage("Lagu tidak ditemukan atau gagal mencari");
             else open(p, all);
         }));
