@@ -1,0 +1,8 @@
+name: EverMUSIC
+version: "0.1"
+main: musik.EverMUSIC
+api-version: "26.3"
+depend: [voicechat]
+commands:
+  musik:
+    description: Buka menu musik
