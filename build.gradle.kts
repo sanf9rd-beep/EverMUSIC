@@ -9,7 +9,6 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     compileOnly("de.maxhenkel.voicechat:voicechat-api:2.6.0")
-    implementation("dev.lavalink.youtube:v2:1.18.2") { exclude(group = "org.slf4j") }
     implementation("dev.arbjerg:lavaplayer:2.2.7") { exclude(group = "org.slf4j") }
 }
 java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }
