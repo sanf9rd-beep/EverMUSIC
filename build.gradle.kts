@@ -1,5 +1,6 @@
 plugins { java; id("com.gradleup.shadow") version "9.4.1" }
 repositories {
+    maven("https://maven-central.storage-download.googleapis.com/maven2/")
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
     maven("https://maven.maxhenkel.de/repository/public")
